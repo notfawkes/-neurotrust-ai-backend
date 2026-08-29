@@ -4,71 +4,38 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# Virtual Environments
-.env
-.venv
 env/
+.venv/
 venv/
 ENV/
-env.bak/
-venv.bak/
 
-# Environment Variables & Secrets
-.env.*
-!.env.example
+# Environment Variables
+.env
+.env.local
 
-# IDEs and Editors
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data and Artifacts (Preserve structure, ignore heavy local parquet/raw downloads)
+# Keep directories tracked via .gitkeep
+data/raw/alpha_vantage/stocks/*.json
+data/raw/alpha_vantage/options/*.json
+data/normalized/market/*.parquet
+data/normalized/options/*.parquet
+data/processed/*.parquet
+!data/**/*.gitkeep
+
+# IDEs
 .vscode/
 .idea/
 *.swp
 *.swo
-.project
-.pydevproject
-.settings
-
-# Testing and Coverage
-.pytest_cache/
-.tox/
-.nox/
-.coverage
-htmlcov/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.hypothesis/
-
-# Local Data and Logs
-data/raw/
-data/normalized/
-data/processed/
-*.log
-logs/
-instance/
-.webassets-cache
-
-# OS Generated
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+
+# Models
+models/direction/*.joblib
+models/regime/*.joblib
+models/volatility/*.joblib
+!models/**/*.gitkeep
